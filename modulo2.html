@@ -75,6 +75,7 @@ nav{background:var(--color-secundario);padding:0 24px;display:flex;align-items:c
 .cert-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 
 @media print {
+  .cafe-discreto{display:none!important}
   body * { visibility: hidden; }
   .cert-box, .cert-box *, #guia-box, #guia-box * { visibility: visible; }
   .cert-box { position: absolute; top: 0; left: 0; width: 100%; margin: 0; }
@@ -222,6 +223,7 @@ document.getElementById('nav-burger').addEventListener('click', function() {
     <button id="btn-siguiente-alert" class="bn" style="background:var(--color-secundario);margin-top:10px;display:none;" onclick="window.location.href='modulo3.html'">🚀 Continuar al Módulo 3 →</button>
     <a href="Academia_AI.html" style="display:block;width:100%;padding:14px;background:#fff;color:var(--color-secundario);border:2px solid var(--color-secundario);border-radius:12px;font-size:1.2rem;font-weight:700;text-align:center;text-decoration:none;box-sizing:border-box;">🏠 Regresar al inicio</a>
   </div>
+  <p class="cafe-discreto" style="text-align:center;margin:28px 0 0;font-size:1rem;color:#555;">¿Te gustó el curso? <a href="Academia_AI.html#cafe" style="color:#555;text-decoration:underline;">☕ Invítame un café</a></p>
   <div class="footer-social-bar">
   <button type="button" onclick="CookieConsent.showPreferences()" aria-label="Cambiar mis preferencias de cookies" style="background:none;border:none;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;">🍪 Cookies</button>
   <div class="redes">
