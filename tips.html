@@ -800,5 +800,60 @@ document.querySelectorAll('.media.carrusel').forEach(function(caja) {
   pintar(0);
 });
 </script>
+<!-- Contador anónimo de visitas a Tips (visitas_tips/AAAA-MM-DD). Solo Firestore, sin Analytics ni cookies. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+// Suma 1 al contador del día (visitas_tips/AAAA-MM-DD). Sin nombre, correo ni
+// ID: solo números por día, igual que embudo_modulo1 (ver modulo1.html). Cada
+// evento cuenta una vez por navegador y por día (visitante_nuevo, una sola vez
+// en la vida del navegador). En localhost escribe en el documento "prueba".
+(function() {
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp({
+        apiKey: "AIzaSyDQO9lwBLmNAJWpW5klap9ngdcqs-CrcXw",
+        authDomain: "academia-ia-eba0b.firebaseapp.com",
+        projectId: "academia-ia-eba0b",
+        storageBucket: "academia-ia-eba0b.firebasestorage.app",
+        messagingSenderId: "285240187661",
+        appId: "1:285240187661:web:42ae229487b88237fcee44"
+      });
+    }
+  } catch (e) { return; }
+  var h = location.hostname;
+  var local = (h === 'localhost' || h === '127.0.0.1' || h === '' || h === '[::1]');
+  var d = new Date();
+  var hoy = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var doc = local ? 'prueba' : hoy;
+  function contarTips(evento, unaVezEnLaVida) {
+    var bandera = 'tips_' + evento;
+    var valor = unaVezEnLaVida ? '1' : hoy;
+    try { if (localStorage.getItem(bandera) === valor) return; } catch (e) { return; }
+    var datos = {};
+    datos[evento] = firebase.firestore.FieldValue.increment(1);
+    firebase.firestore().collection('visitas_tips').doc(doc).set(datos, { merge: true }).then(function() {
+      try { localStorage.setItem(bandera, valor); } catch (e) {}
+    }).catch(function(err) {
+      console.warn('Contador de tips no disponible:', err && err.code);
+    });
+  }
+  contarTips('visita');
+  contarTips('visitante_nuevo', true);
+  // Toques: ▶ de un video, botones del carrusel, enlaces al curso.
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.media.video button')) contarTips('video');
+    else if (t.closest('.carrusel-ctrl button')) contarTips('carrusel');
+    else if (t.closest('a[href*="Academia_AI"], a[href*="modulo"], a[href="./"], a[href="/"]')) contarTips('clic_curso');
+  }, true);
+  // Deslizar un carrusel con el dedo también cuenta como "carrusel".
+  document.addEventListener('scroll', function(e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('carrusel-pista') && t.scrollLeft > 20) contarTips('carrusel');
+  }, true);
+})();
+</script>
 </body>
 </html>
