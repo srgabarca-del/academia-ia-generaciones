@@ -203,6 +203,7 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 - [ ] **Limpieza en Firestore (cuando el usuario quiera, desde la Consola):** certificados de prueba ("Alumno", "María de Prueba", "María Prueba González"), ~8 docs de prueba en `mail`, doc `prueba` en `embudo_modulo1`
 - [ ] Baja prioridad: pasar los hex de las guías en Firestore a la paleta unificada (NT 65)
 - Video de bienvenida del curso: descartado por ahora (decisión del usuario, 21/10)
+- [ ] **Reel anunciando que el curso ya es 100% gratis** (pedido el 7/12, sin fecha, "un poco más adelante"): mismo flujo que los reels semanales (guion + prompts de personajes en `Videos Academia/`, HyperFrames, voz Xochitl). Mensaje: los 6 módulos gratis con cuenta, sin tarjeta, con certificados; cierre dirigido a hijos ("mándaselo a tu mamá") con `iageneraciones.com/invitacion`; mencionar el café ☕ solo de pasada o no mencionarlo
 - [ ] **Revisar con calma los documentos legales** (Términos cap. III-IV y V, Política de Reembolsos): solo se agregó un aviso fechado 7/12/2026 al inicio de ambos; el texto de fondo sigue hablando de compras. Medir en 4 semanas si con todo gratis suben las cuentas nuevas (Auth) y las entradas al M2-M6
 - Ideas discutidas, no decididas: contador de alumnos en la página de ventas (pospuesto, un número chico resta credibilidad)
 
