@@ -61,6 +61,7 @@ Fuera del repo (no subir): `Caracteristicas_Legales_Academia_IA.docx`, `Logo cur
 | `consentimientos/{email}` | Dueño del correo, una vez | Nadie | Evidencia de aceptación de Términos/Privacidad |
 | `mail` | Cliente `create` (1 destinatario, tamaños limitados) | Nadie | Dispara la extensión Trigger Email |
 | `embudo_modulo1/{AAAA-MM-DD\|prueba}` | Cliente, solo +1 a un campo conocido | Nadie | Contador anónimo del embudo de M1 (NT 108) |
+| `visitas_tips/{AAAA-MM-DD\|prueba}` | Cliente, solo +1 a un campo conocido | Nadie | Contador anónimo de `tips.html` (desde 7/12/2026): `visita`, `visitante_nuevo`, `video`, `carrusel`, `clic_curso`, una vez por navegador y día |
 
 ### Cloud Functions (`functions/index.js`, 2ª gen)
 - `crearSesionPago({tipo, email, moneda})` — crea Stripe Checkout. Precios **solo en el servidor** (`PRODUCTOS[tipo].precios.{usd,mxn,eur}`); el cliente manda la moneda (validada contra lista fija), nunca el monto
@@ -203,7 +204,6 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 - [ ] Baja prioridad: pasar los hex de las guías en Firestore a la paleta unificada (NT 65)
 - Video de bienvenida del curso: descartado por ahora (decisión del usuario, 21/10)
 - [ ] **Revisar con calma los documentos legales** (Términos cap. III-IV y V, Política de Reembolsos): solo se agregó un aviso fechado 7/12/2026 al inicio de ambos; el texto de fondo sigue hablando de compras. Medir en 4 semanas si con todo gratis suben las cuentas nuevas (Auth) y las entradas al M2-M6
-- [ ] `tips.html` no tiene Analytics ni contador: no se sabe cuánta gente lo visita
 - Ideas discutidas, no decididas: contador de alumnos en la página de ventas (pospuesto, un número chico resta credibilidad)
 
 ---
@@ -249,6 +249,7 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 - **24/10 (s65, cont.):** arreglado Analytics en módulos 2-5 (faltaba el SDK `firebase-analytics-compat`; solo se medían Academia_AI, login, dashboard, M1 y M6)
 - **24/10 (s65, cont.):** **M2, M3 y M6 renovados** en Firestore según `D:\Documentos\Claude\Propuesta_M2_M3_M6.md`: M2 con sección de voz (como el video) y metáfora del pastel; M3 con recuadros "no son fotos reales"/"fotos de niños" y actividad de tarjeta (`modulo3_g14/g15`); M6 con los 4 hábitos del carrusel, Google Lens, 3 tarjetas de noticias (`modulo6_g12-14`) y casillas `g10/g11`. Se conservaron los IDs de campos existentes. Exámenes de casos prácticos con claves nuevas; sección 1 del M4 ya remite al M2. Tiempo del Paso 2 quitado en M2/M3/M6. Respaldos previos en `D:\Documentos\Claude\Respaldo_moduloN_firestore_2026-10-24b.json`
 - **24/10 (s66):** **video propio del M1** "¿Qué es la IA? Explicado en un minuto" (HyperFrames, `Videos Academia\Video M1`, cierre en el azul del logo #01223B como los reels, audio a −15.8 LUFS) publicado en YouTube `k4DXSfIYGUo` y puesto en `modulo1.html` y en el adelanto de `Academia_AI.html` (corte a 18.5 s; logo de YouTube tapado también en `modulo1.html`, NT 101). Antes era `V-cZbZtjpeY` de terceros. Enlace de la descripción sin https hasta verificar el canal para enlaces externos
+- **7/12 (s69):** contador `visitas_tips` en `tips.html` (reglas desplegadas; de paso se agregó a la regla de `embudo_modulo1` la validación +1 de `primera_conversacion`, que faltaba)
 - **7/12 (s69):** **curso 100% gratis con cuenta + "Invítame un café"** (Cloud Functions, Academia_AI, módulos 2-6, panel, login, avisos en Términos/Reembolsos, meta de enlaces cortos).
 - **7/12 (s69):** nueva revisión para decidir gratis+donación. GA 90 días: 104 sesiones (social 46, directo 25, referencia 20, búsqueda 13); últimos 28 días solo 7 usuarios con consentimiento. Embudo M1 desde el 19/11: 20/11 una entrada, 23/11 una entrada + un video; nada más. Auth: 14 cuentas, ninguna nueva desde el 10/10; cero compras de alumnos reales. Recomendación: pasar M2-6 a gratis con registro gratuito obligatorio + "Invítame un café" (el usuario decidió hacerlo el mismo día)
 - **7/12 (s69):** reel semana 14 "La cena de Nochebuena sin estrés" publicado en tips (Short `82ikJo8Oa3I`, sección 💬)
