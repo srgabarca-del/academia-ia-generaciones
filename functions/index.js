@@ -20,14 +20,14 @@ const stripeWebhookSecret = defineSecret('STRIPE_WEBHOOK_SECRET');
 // Cuentas de Stripe en México solo pueden cobrar tarjetas mexicanas en MXN
 // (confirmado con Soporte de Stripe en sesión 50) — de ahí la necesidad de
 // cobrar en la moneda real del alumno en vez de forzar siempre USD.
+// Desde el 7/12/2026 todo el curso es gratis (con cuenta) y lo único que se
+// cobra es la donación voluntaria "Invítame un café". El precio es por café;
+// el cliente solo elige cuántos (1 a 5), nunca el monto. La donación NO
+// otorga ningún acceso (el acceso ya es gratis para toda cuenta).
 const PRODUCTOS = {
-  modulo2: { nombre: 'Módulo 2: Conversando con una IA', precios: { usd: 700, mxn: 12000, eur: 600 } },
-  modulo3: { nombre: 'Módulo 3: Creando Imágenes con IA', precios: { usd: 900, mxn: 16000, eur: 800 } },
-  modulo4: { nombre: 'Módulo 4: IA para la Vida Diaria', precios: { usd: 900, mxn: 16000, eur: 800 } },
-  modulo5: { nombre: 'Módulo 5: IA para la Creatividad', precios: { usd: 900, mxn: 16000, eur: 800 } },
-  modulo6: { nombre: 'Módulo 6: Seguridad y Uso Responsable', precios: { usd: 900, mxn: 16000, eur: 800 } },
-  plan: { nombre: 'Plan Completo — Todos los módulos', precios: { usd: 2999, mxn: 55000, eur: 2600 } },
+  cafe: { nombre: 'Un café para Academia IA Generaciones ☕', precios: { usd: 300, mxn: 5000, eur: 300 }, donacion: true },
 };
+const MAX_CAFES = 5;
 const MONEDAS_VALIDAS = ['usd', 'mxn', 'eur'];
 
 const URL_SITIO = 'https://iageneraciones.com';
@@ -40,24 +40,30 @@ const URL_SITIO = 'https://iageneraciones.com';
 exports.crearSesionPago = onCall({ secrets: [stripeSecretKey] }, async (request) => {
   const stripe = Stripe(stripeSecretKey.value());
   const tipo = request.data && request.data.tipo;
-  const email = request.data && request.data.email;
+  const email = (request.data && request.data.email) || '';
+  const cantidad = parseInt(request.data && request.data.cantidad, 10) || 1;
   const monedaSolicitada = ((request.data && request.data.moneda) || 'usd').toLowerCase();
   const producto = PRODUCTOS[tipo];
 
   if (!producto) {
     throw new HttpsError('invalid-argument', 'Producto no válido.');
   }
-  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+  // El correo es opcional en la donación: si no viene, Stripe lo pide.
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     throw new HttpsError('invalid-argument', 'Correo no válido.');
+  }
+  if (cantidad < 1 || cantidad > MAX_CAFES) {
+    throw new HttpsError('invalid-argument', 'Cantidad no válida.');
   }
   const moneda = MONEDAS_VALIDAS.includes(monedaSolicitada) ? monedaSolicitada : 'usd';
 
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     payment_method_types: ['card'],
-    customer_email: email,
-    client_reference_id: `${email}|${tipo}`,
-    metadata: { tipo, email, moneda },
+    ...(email ? { customer_email: email } : {}),
+    client_reference_id: `${email || 'anonimo'}|${tipo}`,
+    metadata: { tipo, email, moneda, cantidad: String(cantidad) },
+    submit_type: 'donate',
     line_items: [
       {
         price_data: {
@@ -65,11 +71,11 @@ exports.crearSesionPago = onCall({ secrets: [stripeSecretKey] }, async (request)
           product_data: { name: producto.nombre },
           unit_amount: producto.precios[moneda],
         },
-        quantity: 1,
+        quantity: cantidad,
       },
     ],
-    success_url: `${URL_SITIO}/Academia_AI.html?pago=exito&tipo=${tipo}&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${URL_SITIO}/Academia_AI.html?pago=cancelado`,
+    success_url: `${URL_SITIO}/Academia_AI.html?cafe=gracias#cafe`,
+    cancel_url: `${URL_SITIO}/Academia_AI.html#cafe`,
   });
 
   return { url: session.url };
@@ -106,7 +112,7 @@ exports.verificarSesionPago = onCall({ secrets: [stripeSecretKey] }, async (requ
   const tipo = session.metadata && session.metadata.tipo;
   const email = session.metadata && session.metadata.email;
   const moneda = (session.metadata && session.metadata.moneda) || 'usd';
-  if (!tipo || !email || !PRODUCTOS[tipo]) {
+  if (!tipo || !email || !PRODUCTOS[tipo] || PRODUCTOS[tipo].donacion) {
     throw new HttpsError('internal', 'La sesión de pago no tiene los datos esperados.');
   }
   await otorgarAcceso(email, tipo);
@@ -142,7 +148,9 @@ exports.webhookStripe = onRequest(
       const session = evento.data.object;
       const tipo = session.metadata && session.metadata.tipo;
       const email = session.metadata && session.metadata.email;
-      if (tipo && email) {
+      if (tipo === 'cafe') {
+        console.log('Donación recibida (café):', session.id, session.amount_total, session.currency);
+      } else if (tipo && email) {
         await otorgarAcceso(email, tipo);
       } else {
         console.error('checkout.session.completed sin metadata tipo/email:', session.id);
@@ -256,10 +264,9 @@ exports.obtenerContenidoModulo = onCall(async (request) => {
     throw new HttpsError('invalid-argument', 'Módulo no válido.');
   }
 
-  const autorizado = await tieneAcceso(request.auth.token.email, modulo);
-  if (!autorizado) {
-    throw new HttpsError('permission-denied', 'No tienes acceso a este módulo.');
-  }
+  // Desde el 7/12/2026 el curso es gratis: basta con tener cuenta (sesión
+  // de Firebase Auth). tieneAcceso() se conserva por si algún día se vuelve
+  // a cobrar.
 
   const doc = await db.collection('contenido_modulos').doc(modulo).get();
   if (!doc.exists) {

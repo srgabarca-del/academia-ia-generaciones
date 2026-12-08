@@ -219,7 +219,7 @@ document.getElementById('nav-burger').addEventListener('click', function() {
       <div id="acceso-mod3"></div>
     </div>
 
-    <button id="btn-siguiente-alert" class="bn" style="background:var(--color-secundario);margin-top:10px;display:none;" onclick="alert('Módulo 3 disponible con el Plan Completo.')">🚀 Continuar al Módulo 3 →</button>
+    <button id="btn-siguiente-alert" class="bn" style="background:var(--color-secundario);margin-top:10px;display:none;" onclick="window.location.href='modulo3.html'">🚀 Continuar al Módulo 3 →</button>
     <a href="Academia_AI.html" style="display:block;width:100%;padding:14px;background:#fff;color:var(--color-secundario);border:2px solid var(--color-secundario);border-radius:12px;font-size:1.2rem;font-weight:700;text-align:center;text-decoration:none;box-sizing:border-box;">🏠 Regresar al inicio</a>
   </div>
   <div class="footer-social-bar">
@@ -407,7 +407,7 @@ authReadyPromise.then(function() {
 });
 function mensajeErrorContenido(err) {
   if (err.code === 'functions/unauthenticated') { return '⚠️ Tu sesión expiró. <a href="login.html">Inicia sesión de nuevo</a> y vuelve a intentarlo.'; }
-  if (err.code === 'functions/permission-denied') { return '⚠️ No tienes acceso a este módulo. <a href="Academia_AI.html#planes-pago">Ver planes de pago</a>.'; }
+  if (err.code === 'functions/permission-denied') { return '⚠️ Para ver este módulo inicia sesión con tu cuenta gratis. <a href="login.html">Iniciar sesión</a>.'; }
   return '⚠️ No se pudo cargar el contenido. Intenta de nuevo.';
 }
 
@@ -499,11 +499,13 @@ function toggleGuia() {
 }
 // ── CONTROL DE ACCESO ────────────────────────────────────────────────────────
 (function() {
+  if (localStorage.getItem('cuenta_acceso')) localStorage.setItem('acceso_plan', '1'); // curso gratis desde 7/12/2026: toda cuenta tiene los 6 módulos
   var plan = localStorage.getItem('acceso_plan');
   var individual = localStorage.getItem('acceso_modulo2');
   if (!plan && !individual) {
-    // No tiene acceso — redirigir a compra
-    window.location = 'Academia_AI.html#planes-pago';
+    // Sin cuenta: llevar a crear la cuenta gratis
+    sessionStorage.setItem('ir_a', 'modulo2');
+    window.location = 'Academia_AI.html#registro';
   }
 })();
 // ─────────────────────────────────────────────────────────────────────────────
@@ -691,8 +693,8 @@ function mostrarAccesoMod3() {
   if (localStorage.getItem('acceso_plan') || localStorage.getItem('acceso_modulo3')) {
     el.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><a href="modulo3.html" style="display:inline-block;background:var(--color-primario);color:#fff;padding:14px 32px;border-radius:12px;font-size:1.15rem;font-weight:700;text-decoration:none;">🚀 Ir al Módulo 3 →</a>' + panelBtn + '</div>';
   } else {
-    el.innerHTML = '<p style="color:#555;font-size:1.15rem;margin-bottom:12px;">Para acceder al Módulo 3 necesitas comprarlo o adquirir el Plan Completo.</p>'
-      + '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><button onclick="comprarModulo3()" style="background:var(--color-secundario);color:#fff;border:none;padding:14px 32px;border-radius:12px;font-size:1.15rem;font-weight:700;cursor:pointer;">💳 Comprar Módulo 3 — $9 USD</button>' + panelBtn + '</div>';
+    el.innerHTML = '<p style="color:#555;font-size:1.15rem;margin-bottom:12px;">Para acceder al Módulo 3 solo necesitas tu cuenta gratis (crearla o iniciar sesión).</p>'
+      + '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><button onclick="comprarModulo3()" style="background:var(--color-secundario);color:#fff;border:none;padding:14px 32px;border-radius:12px;font-size:1.15rem;font-weight:700;cursor:pointer;">🎁 Entrar gratis al Módulo 3</button>' + panelBtn + '</div>';
   }
 }
 
@@ -702,7 +704,7 @@ function mostrarAccesoMod3() {
 // llegaba a la página de ventas sin que se abriera ningún formulario.
 function comprarModulo3() {
   sessionStorage.setItem('ir_a', 'modulo3');
-  window.location.href = 'Academia_AI.html#planes-pago';
+  window.location.href = 'Academia_AI.html#registro';
 }
 
 function reiniciar() {
@@ -734,7 +736,7 @@ document.addEventListener('DOMContentLoaded', function() {
     btn.addEventListener('click', function(e) {
       e.preventDefault();
       sessionStorage.setItem('ir_a', btn.getAttribute('data-mod'));
-      window.location.href = 'Academia_AI.html#planes-pago';
+      window.location.href = 'Academia_AI.html#registro';
     });
   }
   // FIX: el acceso al Módulo 3 no debe depender de repetir el examen.

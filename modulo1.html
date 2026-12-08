@@ -936,11 +936,13 @@ document.getElementById('btn-cd-continuar').addEventListener('click', function()
 // incluso si el alumno ya tenía acceso (VIP o plan/módulo ya comprado).
 // Ahora primero revisa si ya tiene acceso y, si es así, va directo al Módulo 2.
 document.getElementById('btn-mod2').addEventListener('click', function() {
+  if (localStorage.getItem('cuenta_acceso')) localStorage.setItem('acceso_plan', '1'); // curso gratis desde 7/12/2026
   if (localStorage.getItem('acceso_plan') || localStorage.getItem('acceso_modulo2')) {
     window.location.href = 'modulo2.html';
   } else {
+    // Sin cuenta: el Módulo 2 es gratis, solo pide crear la cuenta
     sessionStorage.setItem('ir_a','modulo2');
-    window.location='Academia_AI.html#planes-pago';
+    window.location='Academia_AI.html#registro';
   }
 });
 

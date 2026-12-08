@@ -179,13 +179,15 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
   // ── Datos de los 6 módulos ────────────────────────────────────────────
   var MODULOS = [
     {n:1, icon:'🆓', titulo:'Descubriendo la Inteligencia Artificial', desc:'Qué es la IA y cómo ya está en tu vida diaria.', color:'#4527A0', gratis:true, archivo:'modulo1.html', cert:'certbox'},
-    {n:2, icon:'💬', titulo:'Conversando con una IA', desc:'Aprende a chatear con ChatGPT, Gemini y Copilot.', color:'#00897B', precio:'$7 USD', archivo:'modulo2.html', cert:'certbox'},
-    {n:3, icon:'🎨', titulo:'Creando Imágenes con IA', desc:'Genera imágenes y diseños con Canva IA.', color:'#C2185B', precio:'$9 USD', archivo:'modulo3.html', cert:'certbox'},
-    {n:4, icon:'📅', titulo:'IA para la Vida Diaria', desc:'Organiza tu día a día con ayuda de la IA.', color:'#1565C0', precio:'$9 USD', archivo:'modulo4.html', cert:'certbox'},
-    {n:5, icon:'✨', titulo:'IA para la Creatividad', desc:'Crea cuentos e historias con Gemini Storybook.', color:'#6A1B9A', precio:'$9 USD', archivo:'modulo5.html', cert:'certbox'},
-    {n:6, icon:'🔒', titulo:'Seguridad y Uso Responsable', desc:'Detecta fraudes y usa la IA con confianza.', color:'#2E7D32', precio:'$9 USD', archivo:'modulo6.html', cert:'certbox-final'}
+    {n:2, icon:'💬', titulo:'Conversando con una IA', desc:'Aprende a chatear con ChatGPT, Gemini y Copilot.', color:'#00897B', archivo:'modulo2.html', cert:'certbox'},
+    {n:3, icon:'🎨', titulo:'Creando Imágenes con IA', desc:'Genera imágenes y diseños con Canva IA.', color:'#C2185B', archivo:'modulo3.html', cert:'certbox'},
+    {n:4, icon:'📅', titulo:'IA para la Vida Diaria', desc:'Organiza tu día a día con ayuda de la IA.', color:'#1565C0', archivo:'modulo4.html', cert:'certbox'},
+    {n:5, icon:'✨', titulo:'IA para la Creatividad', desc:'Crea cuentos e historias con Gemini Storybook.', color:'#6A1B9A', archivo:'modulo5.html', cert:'certbox'},
+    {n:6, icon:'🔒', titulo:'Seguridad y Uso Responsable', desc:'Detecta fraudes y usa la IA con confianza.', color:'#2E7D32', archivo:'modulo6.html', cert:'certbox-final'}
   ];
 
+  // Curso gratis desde 7/12/2026: con cuenta se tienen los 6 módulos.
+  if (localStorage.getItem('cuenta_acceso')) localStorage.setItem('acceso_plan', '1');
   function desbloqueado(n) {
     return n === 1 || !!localStorage.getItem('acceso_plan') || !!localStorage.getItem('acceso_modulo' + n);
   }
@@ -206,7 +208,7 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
   }
   window.comprarModulo = function(n) {
     sessionStorage.setItem('ir_a', 'modulo' + n);
-    window.location.href = 'Academia_AI.html#planes-pago';
+    window.location.href = 'Academia_AI.html#registro';
   };
 
   // ── Dibuja todo el panel a partir del estado actual de localStorage ────
@@ -237,9 +239,9 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
       var m = MODULOS[siguiente - 1];
       var estado = estadoModulo(siguiente);
       if (estado === 'bloqueado') {
-        sigTitulo.textContent = '🔒 Desbloquea el Módulo ' + siguiente + ': ' + m.titulo;
-        sigDesc.textContent = 'Adquiere este módulo o el Plan Completo para seguir avanzando en tu curso.';
-        sigCta.innerHTML = '<button class="cta-btn" onclick="comprarModulo(' + siguiente + ')">🔓 Desbloquear por ' + m.precio + '</button>';
+        sigTitulo.textContent = '🎁 Sigue con el Módulo ' + siguiente + ': ' + m.titulo;
+        sigDesc.textContent = 'Es gratis: solo crea tu cuenta para guardar tu avance y tus certificados.';
+        sigCta.innerHTML = '<button class="cta-btn" onclick="comprarModulo(' + siguiente + ')">🎁 Crear mi cuenta gratis</button>';
       } else if (estado === 'progreso') {
         sigTitulo.textContent = '▶ Continúa el Módulo ' + siguiente + ': ' + m.titulo;
         sigDesc.textContent = 'Ya empezaste este módulo. Retómalo donde lo dejaste.';
@@ -256,7 +258,7 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
       completado: {label:'✅ Completado', bg:'#E8F5E9', color:'#2E7D32'},
       progreso:   {label:'🟡 En progreso', bg:'#FFF8E1', color:'#F57F17'},
       disponible: {label:'🔵 Disponible', bg:'#E3F2FD', color:'#1565C0'},
-      bloqueado:  {label:'🔒 Bloqueado', bg:'#F5F5F5', color:'#757575'}
+      bloqueado:  {label:'👤 Requiere cuenta gratis', bg:'#F5F5F5', color:'#616161'}
     };
     var grid = document.getElementById('modulos-grid');
     grid.innerHTML = '';
@@ -272,14 +274,14 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
       } else if (estado === 'disponible') {
         botones = '<a href="' + m.archivo + '" style="background:' + m.color + ';color:#fff;">🚀 Empezar</a>';
       } else {
-        botones = '<button onclick="comprarModulo(' + m.n + ')" style="background:#757575;color:#fff;">🔒 Desbloquear ' + (m.precio || '') + '</button>';
+        botones = '<button onclick="comprarModulo(' + m.n + ')" style="background:#757575;color:#fff;">🎁 Entrar gratis</button>';
       }
       var card = document.createElement('div');
       card.className = 'card';
       card.style.borderTopColor = m.color;
       card.innerHTML =
         '<span class="pill" style="background:' + e.bg + ';color:' + e.color + ';">' + e.label + '</span>'
-        + '<div class="num">MÓDULO ' + m.n + (m.gratis ? ' · GRATIS' : '') + '</div>'
+        + '<div class="num">MÓDULO ' + m.n + ' · GRATIS' + '</div>'
         + '<h4>' + m.icon + ' ' + m.titulo + '</h4>'
         + '<p class="desc">' + m.desc + '</p>'
         + '<div class="btns">' + botones + '</div>';

@@ -10,7 +10,7 @@
 - **Repositorio:** github.com/srgabarca-del/academia-ia-generaciones (rama `main`, GitHub Pages)
 - **Dominio:** iageneraciones.com (CNAME + 4 registros A en GoDaddy, HTTPS forzado, NT 90). La URL vieja srgabarca-del.github.io/academia-ia-generaciones sigue respondiendo; por eso las 5 páginas indexables llevan `<link rel="canonical">` a iageneraciones.com (NT 103)
 - **Firebase:** proyecto `academia-ia-eba0b`, plan Blaze, Firestore `nam5`. Firebase CLI ya autenticado en la máquina; desplegar con `firebase deploy --only ...` (pedir permiso al usuario)
-- **Producto:** curso freemium de IA para adultos mayores (60+). Módulo 1 gratis **sin registro**; Módulos 2-6 de pago (individual o Plan Completo)
+- **Producto:** curso **100% gratis** de IA para adultos mayores (60+) desde el 7/12/2026. Módulo 1 **sin registro**; Módulos 2-6 con **cuenta gratuita** (cualquier cuenta tiene los 6). Única entrada de dinero: donación voluntaria "☕ Invítame un café" (Stripe). Antes era freemium con módulos de pago (ver Pagos)
 - **Contacto/legal:** responsable Sergio Alejandro Abarca Medina, `hola.academiaia@gmail.com`, Morelia, Michoacán
 - **Redes:** Instagram @academia.ia.gen (programado con **Metricool**), Facebook facebook.com/academia.ia.gen (**Meta Business Suite**), YouTube @academia.ia.generaciones (reels subidos como Shorts, marcados como contenido sintético). Calendario: reel lunes, carrusel miércoles, post viernes
 - **Dos computadoras:** el usuario alterna entre dos PCs — correr siempre `git pull origin main` antes de empezar
@@ -74,7 +74,10 @@ Fuera del repo (no subir): `Caracteristicas_Legales_Academia_IA.docx`, `Logo cur
 - **Patrón para sembrar/leer datos de Firestore:** función temporal de un solo uso protegida por token en la URL → desplegar → ejecutar con `curl` → verificar (idealmente releyendo en la misma respuesta) → `firebase functions:delete NOMBRE --force` y quitarla del código. No queda rastro (NT 56, 65)
 - Si una función responde `functions/internal` con "Empty Authorization header" (IAM), borrarla y desplegarla limpia (NT 69)
 
-### Pagos (Stripe, modo Live)
+### Pagos (Stripe, modo Live) — desde 7/12/2026 solo donaciones
+- **Curso gratis (7/12/2026):** `obtenerContenidoModulo` solo exige sesión (ya no llama a `tieneAcceso`, que se conserva por si se vuelve a cobrar). En el cliente, `sincronizarCuentaAcceso()` (login y Academia_AI) pone `acceso_plan` + `acceso_modulo1..6`, y los módulos 2-6 y el panel lo ponen solos si existe `cuenta_acceso`. Sin cuenta, el módulo guarda `ir_a` y manda a `Academia_AI.html#registro`, que muestra el aviso `#aviso-ir-a` y tras registrarse lleva a ese módulo (`destinoTrasRegistro()` limpia `ir_a`)
+- **Café:** `crearSesionPago({tipo:"cafe", cantidad:1-5, moneda})`, precio por café en el servidor (`PRODUCTOS.cafe`: $50 MXN / $3 USD / €3) y repetido solo para mostrar en `CAFE_PRECIO` de `Academia_AI.html` (mantener iguales). Correo opcional, `submit_type: donate`, regresa a `?cafe=gracias#cafe`. No otorga acceso; el webhook solo lo registra en el log. La sección `#planes-pago` (se conserva el id porque tips.html enlaza ahí) ahora lista los 5 módulos gratis + la tarjeta `#cafe`. Moneda por defecto: MXN en navegadores en español (EUR en es-ES)
+- Lo de abajo es el esquema de venta anterior (ya no se vende nada; el modal `mpago`, `INFO` y la verificación de `?pago=exito` quedaron como código muerto en `Academia_AI.html`)
 - Cuenta de Stripe México activa (depósitos semanales, Radar Standard, descriptor `ACADEMIA IA`), webhook "Webhook pagos - Producción"
 - **Stripe México no puede cobrar tarjetas mexicanas en USD** → el alumno elige moneda y se cobra en esa moneda (NT 87). Precios fijos, redondos, revisados a mano (no automáticos):
 
@@ -115,7 +118,7 @@ Fuera del repo (no subir): `Caracteristicas_Legales_Academia_IA.docx`, `Logo cur
 ---
 
 ## 🛡️ Reglas que no se deben romper
-1. **Nunca otorgar acceso al módulo siguiente al aprobar un examen.** Al aprobar solo se marca `moduloN_completado`; el botón "Ir al Módulo N+1" depende de `acceso_plan`/`acceso_moduloN+1` ya existentes (NT 7)
+1. *(Desde 7/12/2026 el curso es gratis: las reglas 1-3 aplican solo si se vuelve a cobrar.)* **Nunca otorgar acceso al módulo siguiente al aprobar un examen.** Al aprobar solo se marca `moduloN_completado`; el botón "Ir al Módulo N+1" depende de `acceso_plan`/`acceso_moduloN+1` ya existentes (NT 7)
 2. **Nunca otorgar acceso al módulo anterior** desde los botones "← Volver" (NT 35)
 3. **Precios y acceso solo en el servidor.** El cliente nunca manda montos; el acceso lo escribe solo el Admin SDK tras verificar el pago con Stripe
 4. **Contenido de pago (guía, preguntas, respuestas de M2-6) nunca en el HTML estático**: vive en Firestore detrás de Cloud Functions. Si se agrega un módulo, seguir el mismo patrón (NT 56-60)
@@ -199,7 +202,9 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 - [ ] **Limpieza en Firestore (cuando el usuario quiera, desde la Consola):** certificados de prueba ("Alumno", "María de Prueba", "María Prueba González"), ~8 docs de prueba en `mail`, doc `prueba` en `embudo_modulo1`
 - [ ] Baja prioridad: pasar los hex de las guías en Firestore a la paleta unificada (NT 65)
 - Video de bienvenida del curso: descartado por ahora (decisión del usuario, 21/10)
-- Ideas discutidas, no decididas: pasar todo a gratis con donaciones; contador de alumnos en la página de ventas (pospuesto, un número chico resta credibilidad)
+- [ ] **Revisar con calma los documentos legales** (Términos cap. III-IV y V, Política de Reembolsos): solo se agregó un aviso fechado 7/12/2026 al inicio de ambos; el texto de fondo sigue hablando de compras. Medir en 4 semanas si con todo gratis suben las cuentas nuevas (Auth) y las entradas al M2-M6
+- [ ] `tips.html` no tiene Analytics ni contador: no se sabe cuánta gente lo visita
+- Ideas discutidas, no decididas: contador de alumnos en la página de ventas (pospuesto, un número chico resta credibilidad)
 
 ---
 
@@ -244,7 +249,8 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 - **24/10 (s65, cont.):** arreglado Analytics en módulos 2-5 (faltaba el SDK `firebase-analytics-compat`; solo se medían Academia_AI, login, dashboard, M1 y M6)
 - **24/10 (s65, cont.):** **M2, M3 y M6 renovados** en Firestore según `D:\Documentos\Claude\Propuesta_M2_M3_M6.md`: M2 con sección de voz (como el video) y metáfora del pastel; M3 con recuadros "no son fotos reales"/"fotos de niños" y actividad de tarjeta (`modulo3_g14/g15`); M6 con los 4 hábitos del carrusel, Google Lens, 3 tarjetas de noticias (`modulo6_g12-14`) y casillas `g10/g11`. Se conservaron los IDs de campos existentes. Exámenes de casos prácticos con claves nuevas; sección 1 del M4 ya remite al M2. Tiempo del Paso 2 quitado en M2/M3/M6. Respaldos previos en `D:\Documentos\Claude\Respaldo_moduloN_firestore_2026-10-24b.json`
 - **24/10 (s66):** **video propio del M1** "¿Qué es la IA? Explicado en un minuto" (HyperFrames, `Videos Academia\Video M1`, cierre en el azul del logo #01223B como los reels, audio a −15.8 LUFS) publicado en YouTube `k4DXSfIYGUo` y puesto en `modulo1.html` y en el adelanto de `Academia_AI.html` (corte a 18.5 s; logo de YouTube tapado también en `modulo1.html`, NT 101). Antes era `V-cZbZtjpeY` de terceros. Enlace de la descripción sin https hasta verificar el canal para enlaces externos
-- **7/12 (s69):** nueva revisión para decidir gratis+donación. GA 90 días: 104 sesiones (social 46, directo 25, referencia 20, búsqueda 13); últimos 28 días solo 7 usuarios con consentimiento. Embudo M1 desde el 19/11: 20/11 una entrada, 23/11 una entrada + un video; nada más. Auth: 14 cuentas, ninguna nueva desde el 10/10; cero compras de alumnos reales. Recomendación: pasar M2-6 a gratis con registro gratuito obligatorio + "Invítame un café" (pendiente de decisión del usuario)
+- **7/12 (s69):** **curso 100% gratis con cuenta + "Invítame un café"** (Cloud Functions, Academia_AI, módulos 2-6, panel, login, avisos en Términos/Reembolsos, meta de enlaces cortos).
+- **7/12 (s69):** nueva revisión para decidir gratis+donación. GA 90 días: 104 sesiones (social 46, directo 25, referencia 20, búsqueda 13); últimos 28 días solo 7 usuarios con consentimiento. Embudo M1 desde el 19/11: 20/11 una entrada, 23/11 una entrada + un video; nada más. Auth: 14 cuentas, ninguna nueva desde el 10/10; cero compras de alumnos reales. Recomendación: pasar M2-6 a gratis con registro gratuito obligatorio + "Invítame un café" (el usuario decidió hacerlo el mismo día)
 - **7/12 (s69):** reel semana 14 "La cena de Nochebuena sin estrés" publicado en tips (Short `82ikJo8Oa3I`, sección 💬)
 - **4/12 (s69):** reel corto semana 13 "Tu paquete no se pudo entregar" publicado en tips (Short `RbijfERDPd4`, sección 🛡️). Semana 13 completa
 - **2/12 (s69):** carrusel semana 13 "5 señales de una oferta falsa" publicado en tips (`tips-img/oferta-1..9.webp`, sección 🛡️)

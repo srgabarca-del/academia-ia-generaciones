@@ -81,7 +81,7 @@ label{display:block;font-size:1.1rem;font-weight:600;color:var(--color-neutro-os
   <p style="text-align:center;font-size:.95rem;color:#000;margin:-10px 0 14px;">Al continuar con Google, aceptas los <a href="legal.html#terminos" target="_blank" style="color:var(--color-primario);">Términos y Condiciones</a> y reconoces haber leído el <a href="legal.html#privacidad" target="_blank" style="color:var(--color-primario);">Aviso de Privacidad</a>.</p>
   <div class="err" id="err-google" style="display:none;"></div>
   <div class="divider"><span>o con tu correo</span></div>
-  <div class="hint">💡 Usa el correo y contraseña con los que te registraste o compraste tu módulo.</div>
+  <div class="hint">💡 Usa el correo y contraseña con los que te registraste.</div>
   <div class="err" id="err">⚠️ Correo o contraseña incorrectos. Verifica tus datos.</div>
   <div class="ok-msg" id="ok-msg">✅ Correo de recuperación enviado. Revisa tu bandeja de entrada.</div>
   <label for="le">Correo electrónico</label>
@@ -161,6 +161,9 @@ function sincronizarCuentaAcceso(email) {
     }
   }
   localStorage.setItem('cuenta_acceso', actual);
+  // Desde el 7/12/2026 el curso es gratis: toda cuenta tiene los 6 módulos.
+  localStorage.setItem('acceso_plan', '1');
+  for (var j=1; j<=6; j++) localStorage.setItem('acceso_modulo'+j, '1');
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
