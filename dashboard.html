@@ -153,6 +153,14 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
     </div>
   </div>
 
+  <!-- Invítame un café: aparece solo con el Certificado Final (6/6). Fuera de .cert-box para que no salga al imprimir. -->
+  <div id="cafe-final" style="display:none;background:#FFF8E1;border:3px solid var(--color-acento, #FFD740);border-radius:20px;padding:26px 22px;margin:28px auto 0;max-width:640px;text-align:center;">
+    <div style="font-size:2.4rem;margin-bottom:6px;" aria-hidden="true">🎓☕</div>
+    <p style="font-size:1.3rem;font-weight:700;color:#212121;margin-bottom:10px;">¡Lo lograste! Terminaste los 6 módulos.</p>
+    <p style="font-size:1.15rem;color:#212121;line-height:1.6;margin-bottom:18px;">Este curso es gratis y así va a seguir. Si te sirvió, puedes invitarme un café para que más personas aprendan a usar la IA. También ayuda muchísimo que se lo compartas a alguien.</p>
+    <a href="Academia_AI.html#cafe" style="display:inline-block;background:var(--color-primario, #4527A0);color:#fff;padding:14px 32px;border-radius:12px;font-size:1.15rem;font-weight:700;text-decoration:none;">☕ Invítame un café</a>
+  </div>
+
   <div class="salir-box">
     <button class="btn-salir" onclick="cerrarSesion()">🚪 Cerrar sesión</button>
   </div>
@@ -294,6 +302,7 @@ h3.grid-title{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:#212121}
     if (totalCompletados === 6) {
       certLocked.style.display = 'none';
       certBox.style.display = 'block';
+      document.getElementById('cafe-final').style.display = 'block';
       var fFinal = new Date().toLocaleDateString('es-MX', {year:'numeric', month:'long', day:'numeric'});
       document.getElementById('cert-final-nombre').textContent = nombre;
       document.getElementById('cert-final-fecha').textContent = 'Fecha de emisión: ' + fFinal;

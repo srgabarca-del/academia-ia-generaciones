@@ -394,6 +394,7 @@ document.getElementById('nav-burger').addEventListener('click', function() {
     <p style="font-size:1.1rem;color:var(--color-primario);font-weight:700;margin-bottom:10px;">👋 Un mensaje de Sergio, quien creó este curso</p>
     <p style="font-size:1.15rem;color:#000000;line-height:1.7;margin-bottom:12px;">"Diseñé Academia IA Generaciones porque vi de cerca lo rápido que cambió la tecnología, dejando atrás a quienes no tuvieron tiempo de alcanzarla. Ya diste el paso más difícil: entender qué es la Inteligencia Artificial. El Módulo 2 es donde empiezas a usarla de verdad — a conversar con ella como si fuera un asistente que te ayuda con cartas, recetas, mensajes para la familia y mucho más."</p>
     <a href="nosotros.html" style="color:var(--color-primario);font-weight:700;text-decoration:underline;font-size:1.1rem;">Conoce por qué nacimos →</a>
+    <p style="font-size:1.05rem;color:#555;line-height:1.6;margin-top:14px;">P. D. El curso es gratis. Si algún día quieres apoyarlo, puedes <a href="Academia_AI.html#cafe" style="color:#555;text-decoration:underline;">invitarme un café ☕</a>.</p>
   </div>
 
   <div class="btn-row">
@@ -895,7 +896,8 @@ function enviarCorreoFinalizacionModulo1(nombre, email) {
       html: '<p>Hola ' + nombre + ',</p>' +
             '<p>¡Felicidades por terminar el Módulo 1 de Academia IA Generaciones! Tu certificado ya está listo — puedes verlo cuando quieras volviendo a entrar al módulo.</p>' +
             '<p>Cuando estés listo/a, el Módulo 2 te enseña a usar la Inteligencia Artificial de verdad: a conversar con ella para escribir mensajes, cartas y mucho más.</p>' +
-            '<p><a href="' + urlSitio + '">Continuar con Academia IA Generaciones →</a></p>'
+            '<p><a href="' + urlSitio + '">Continuar con Academia IA Generaciones →</a></p>' +
+            '<p style="color:#555;">P. D. El curso es gratis. Si algún día quieres apoyarlo, puedes <a href="' + urlSitio + '#cafe">invitarme un café ☕</a>.</p>'
     }
   }).then(function() {
     localStorage.setItem('modulo1_correo_enviado', '1');

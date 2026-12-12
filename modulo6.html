@@ -303,6 +303,13 @@ document.getElementById('nav-burger').addEventListener('click', function() {
     </div>
   </div>
 
+  <div id="cafe-m6" style="display:none;background:#FFF8E1;border:3px solid var(--color-acento);border-radius:14px;margin-top:20px;padding:24px 22px;text-align:center;">
+    <div style="font-size:2.2rem;margin-bottom:6px;" aria-hidden="true">☕</div>
+    <p style="font-size:1.2rem;font-weight:700;color:var(--color-neutro-oscuro);margin-bottom:8px;">¡Terminaste el último módulo!</p>
+    <p style="font-size:1.1rem;color:var(--color-neutro-oscuro);line-height:1.6;margin-bottom:16px;">Este curso es gratis. Si te sirvió, puedes invitarme un café para que más personas aprendan a usar la IA.</p>
+    <a href="Academia_AI.html#cafe" style="display:inline-block;background:var(--color-primario);color:#fff;padding:13px 28px;border-radius:12px;font-size:1.1rem;font-weight:700;text-decoration:none;">☕ Invítame un café</a>
+  </div>
+
 
   <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
     <a href="modulo5.html" id="btn-volver-m5" style="display:block;width:100%;padding:14px;background:#fff;color:var(--color-secundario);border:2px solid var(--color-secundario);border-radius:12px;font-size:1.2rem;font-weight:700;text-align:center;text-decoration:none;box-sizing:border-box;">← Volver al Módulo 5</a>
@@ -713,6 +720,7 @@ function verCert() {
   mostrarInvitacionProgreso();
   document.getElementById('certbox-final').scrollIntoView({behavior:'smooth',block:'center'});
   document.getElementById('opinion-box').style.display='block';
+  document.getElementById('cafe-m6').style.display='block';
 }
 
 
@@ -738,6 +746,7 @@ function restaurarEstadoCompletadoModulo6(n, f, certId) {
   asegurarCertificadoVerificable(6, 'Módulo 6: Seguridad y Uso Responsable', n, f);
   mostrarInvitacionProgreso();
   document.getElementById('opinion-box').style.display = 'block';
+  document.getElementById('cafe-m6').style.display = 'block';
 }
 (function() {
   if (localStorage.getItem('modulo6_completado')) {
