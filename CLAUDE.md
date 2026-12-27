@@ -189,6 +189,8 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 ---
 
 ## 🔧 Pendientes activos
+- [x] **Correo automático del M1, reparado el 26/12:** fallaba al menos desde el 14/10 (`535-5.7.8`) porque la cuenta de la academia ya no tenía ninguna contraseña de aplicación; el usuario creó una nueva y la puso en la extensión, y la prueba salió bien. Si vuelve a fallar, revisar `delivery.error` en la colección `mail`. El mismo día se mandó un correo de disculpa, con invitación al M2, a los dos alumnos afectados (26/10 y 19/12)
+- [ ] **Antes del 31/3/2027: reemplazar la extensión Trigger Email** por una Cloud Function propia que lea la colección `mail` (Google retira Firebase Extensions ese día y ya no se podrán instalar ni editar)
 - [ ] **Medir el M1 renovado:** comparar en `embudo_modulo1` `entrada` → `primera_conversacion` → `certificado` en las próximas semanas
 - [ ] Decidir si se quita también "Duración: 45–60 min" del encabezado de `modulo4.html` (solo se quitó el tiempo del Paso 2)
 - [ ] **Semana 9 (desde el 2/11) con la estrategia nueva a prueba 4 semanas** (análisis del 24/10: reels/Shorts rinden 30-50x en FB y YouTube; en IG todo empata): lunes reel fuerte (HyperFrames), miércoles carrusel, **viernes reel corto sencillo** (15-20 s, grabación del celular o tip) en lugar del post de imagen; si no hay reel, dato curioso con pregunta. Receta: abrir con el consejo, mostrar el resultado, poca promoción. Volver a medir a fines de noviembre
@@ -230,6 +232,7 @@ Shorts conectados: 3 señales de una estafa `02iAbCZ7Fcw` (etiqueta "🎙️ Voz
 ## 🗓️ Historial de sesiones (resumen)
 > Detalle completo de cada sesión en [docs/HISTORIAL.md](docs/HISTORIAL.md).
 
+- **26/12 (s71):** revisión de Firebase. Embudo M1 del 8 al 26/12: 10 entradas, 2 videos, 1 primera conversación, 3 evaluaciones abiertas, 1 certificado (19/12, alumno real, opinión de 5 estrellas con permiso de publicar). El certificado del 26/10 también fue de una persona real, no prueba. Tips del 8 al 24/12: 11 visitas, 9 visitantes nuevos. Auth: 15 cuentas; la única nueva es la de la propia academia
 - **26/12 (s71):** tarjeta del reel corto semana 16 "¡Feliz Navidad!" destapada en tips (Short `TUn6eYKATuQ`, sección 🌱). Semana 16 completa
 - **23/12 (s70):** carrusel semana 16 "5 ideas para convivir en Nochebuena" publicado en tips (`tips-img/convivir-1..7.webp`, sección 💬)
 - **21/12 (s70):** reel semana 16 "La receta de la abuela" publicado en tips (Short `tpTN8l5d0lw`, sección 📱)
